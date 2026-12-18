@@ -1,0 +1,654 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CropSmart | AI Crop Recommendation</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f9f3;
+            color: #26382a;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #123c27;
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .navbar-brand span {
+            color: #a8df85;
+        }
+
+        .nav-link {
+            color: white !important;
+            margin-left: 20px;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: #a8df85 !important;
+        }
+
+        /* Hero section */
+        .hero {
+            min-height: 520px;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(rgba(8, 42, 24, 0.72),
+                                rgba(8, 42, 24, 0.72)),
+                url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85");
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero h1 {
+            font-size: clamp(35px, 5vw, 55px);
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: #a8df85;
+        }
+
+        .hero p {
+            font-size: 17px;
+            margin-top: 20px;
+            line-height: 1.8;
+        }
+
+        .hero-btn {
+            background: #8bc34a;
+            color: #123c27;
+            padding: 13px 28px;
+            border-radius: 30px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        .hero-btn:hover {
+            background: white;
+            color: #123c27;
+        }
+
+        /* Feature section */
+        .features {
+            padding: 35px 0;
+            background: white;
+        }
+
+        .feature-box {
+            text-align: center;
+            padding: 15px;
+        }
+
+        .feature-icon {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .feature-box h5 {
+            font-weight: 700;
+            color: #174d2d;
+        }
+
+        .feature-box p {
+            color: #6b786d;
+            font-size: 14px;
+        }
+
+        /* Common section */
+        .section {
+            padding: 75px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-weight: 800;
+            color: #174d2d;
+        }
+
+        .section-title p {
+            color: #718075;
+        }
+
+        /* Form */
+        .form-card {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+        }
+
+        .form-card h3 {
+            color: #174d2d;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .form-description {
+            color: #718075;
+            margin-bottom: 30px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #344b39;
+        }
+
+        .form-control {
+            padding: 12px;
+            border: 1px solid #dce7dd;
+            border-radius: 9px;
+        }
+
+        .form-control:focus {
+            border-color: #68a83c;
+            box-shadow: 0 0 0 0.2rem rgba(104, 168, 60, 0.15);
+        }
+
+        .submit-btn {
+            background: #1b6338;
+            color: white;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            background: #104526;
+        }
+
+        /* Result */
+        .result-card {
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .result-card h3 {
+            color: #174d2d;
+            font-weight: 700;
+        }
+
+        .result-image {
+            width: 100%;
+            max-height: 260px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .crop-name {
+            display: inline-block;
+            background: #e5f4df;
+            color: #1b6338;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        /* How it works */
+        .step-card {
+            background: white;
+            border-radius: 15px;
+            padding: 28px;
+            text-align: center;
+            height: 100%;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .step-number {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: #dff0d6;
+            color: #1b6338;
+            font-size: 23px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+        }
+
+        .step-card h5 {
+            color: #174d2d;
+            font-weight: 700;
+        }
+
+        .step-card p {
+            color: #718075;
+            font-size: 14px;
+        }
+
+        /* About */
+        .about-box {
+            background: #eaf4e6;
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        .about-box h2 {
+            color: #174d2d;
+            font-weight: 800;
+        }
+
+        .about-box p {
+            line-height: 1.9;
+            color: #526457;
+        }
+
+        /* Footer */
+        footer {
+            background: #123c27;
+            color: white;
+            text-align: center;
+            padding: 25px 10px;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                min-height: 430px;
+                text-align: center;
+            }
+
+            .form-card {
+                padding: 22px;
+            }
+
+            .section {
+                padding: 50px 0;
+            }
+
+            .about-box {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            Krishi<span>Mitra</span> 🌱
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+                aria-controls="navbarMenu" aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#recommend">Recommendation</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#how">How It Works</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#about">About</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1>
+                Smart Farming with
+                <span>Artificial Intelligence</span>
+            </h1>
+
+            <p>
+                Get the best crop recommendation using soil nutrients
+                and environmental conditions. Make smarter farming
+                decisions with AI technology.
+            </p>
+
+            <a href="#recommend" class="hero-btn">
+                Get Crop Recommendation →
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Features -->
+<section class="features">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-md-4 feature-box">
+                <div class="feature-icon">🌱</div>
+                <h5>Smart Crop Selection</h5>
+                <p>Find suitable crops according to soil conditions.</p>
+            </div>
+
+            <div class="col-md-4 feature-box">
+                <div class="feature-icon">🤖</div>
+                <h5>AI Technology</h5>
+                <p>Machine learning helps generate crop recommendations.</p>
+            </div>
+
+            <div class="col-md-4 feature-box">
+                <div class="feature-icon">🌾</div>
+                <h5>Better Farming</h5>
+                <p>Support better agricultural planning and decisions.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Recommendation Form -->
+<section class="section" id="recommend">
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Crop Recommendation System</h2>
+            <p>Enter your soil and weather information below.</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+
+                <div class="form-card">
+
+                    <h3>Enter Soil & Climate Details</h3>
+                    <p class="form-description">
+                        Fill in all seven values to get your recommended crop.
+                    </p>
+
+                    {% if error is defined and error %}
+                    <div class="alert alert-danger" role="alert">
+                        {{ error }}
+                    </div>
+                    {% endif %}
+
+                    <form action="/predict" method="POST">
+
+                        <h5 class="text-success mb-3">
+                            🌱 Soil Nutrients
+                        </h5>
+
+                        <div class="row">
+
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Nitrogen (N)</label>
+                                <input type="number" step="any"
+                                       class="form-control"
+                                       name="Nitrogen"
+                                       placeholder="Enter Nitrogen"
+                                       required>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Phosphorus (P)</label>
+                                <input type="number" step="any"
+                                       class="form-control"
+                                       name="Phosporus"
+                                       placeholder="Enter Phosphorus"
+                                       required>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Potassium (K)</label>
+                                <input type="number" step="any"
+                                       class="form-control"
+                                       name="Potassium"
+                                       placeholder="Enter Potassium"
+                                       required>
+                            </div>
+
+                        </div>
+
+                        <hr class="my-4">
+
+                        <h5 class="text-success mb-3">
+                            🌦️ Weather Information
+                        </h5>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Temperature (°C)</label>
+                                <input type="number" step="any"
+                                       class="form-control"
+                                       name="Temperature"
+                                       placeholder="Enter Temperature"
+                                       required>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Humidity (%)</label>
+                                <input type="number" step="any"
+                                       class="form-control"
+                                       name="Humidity"
+                                       placeholder="Enter Humidity"
+                                       required>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Soil pH</label>
+                                <input type="number" step="any"
+                                       class="form-control"
+                                       name="Ph"
+                                       placeholder="Enter Soil pH"
+                                       required>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Rainfall (mm)</label>
+                                <input type="number" step="any"
+                                       class="form-control"
+                                       name="Rainfall"
+                                       placeholder="Enter Rainfall"
+                                       required>
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            🌾 Predict Suitable Crop
+                        </button>
+
+                    </form>
+                </div>
+
+                <!-- Prediction Result -->
+                {% if result is defined and result %}
+                <div class="result-card">
+
+                    <h3>🌱 Your Recommended Crop</h3>
+
+                    <p class="text-muted mt-2">
+                        Based on the information you entered,
+                        our model recommends:
+                    </p>
+
+                    <img src="{{ url_for('static', filename='img.jpg') }}"
+                         class="result-image"
+                         alt="Crop recommendation">
+
+                    <div>
+                        <span class="crop-name">{{ result }}</span>
+                    </div>
+
+                    <p class="text-muted mt-3 mb-0">
+                        Thank you for using CropSmart.
+                    </p>
+
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="section bg-white" id="how">
+    <div class="container">
+
+        <div class="section-title">
+            <h2>How It Works</h2>
+            <p>Three simple steps to get your crop recommendation.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h5>Enter Details</h5>
+                    <p>
+                        Enter soil nutrients, temperature,
+                        humidity, pH and rainfall values.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h5>AI Analysis</h5>
+                    <p>
+                        The trained machine learning model
+                        analyses your input information.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h5>Get Result</h5>
+                    <p>
+                        The system displays a suitable crop
+                        recommendation based on the model.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="section" id="about">
+    <div class="container">
+
+        <div class="about-box">
+            <div class="row align-items-center">
+
+                <div class="col-lg-8">
+                    <h2>About CropSmart</h2>
+
+                    <p class="mt-3">
+                        CropSmart is an AI-based crop recommendation
+                        system designed to support farmers in selecting
+                        suitable crops for cultivation.
+                    </p>
+
+                    <p>
+                        The system uses machine learning techniques
+                        and soil and environmental parameters such as
+                        Nitrogen, Phosphorus, Potassium, Temperature,
+                        Humidity, pH and Rainfall.
+                    </p>
+
+                    <p class="mb-0">
+                        Its goal is to make crop selection easier
+                        through data-driven recommendations.
+                    </p>
+                </div>
+
+                <div class="col-lg-4 text-center mt-4 mt-lg-0">
+                    <div style="font-size: 110px;">🌾</div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <p>
+            © 2026 CropSmart | AI-Based Crop Recommendation System
+        </p>
+        <p class="mt-2">
+            Developed using Python, Flask and Machine Learning.
+        </p>
+    </div>
+</footer>
+
+<!-- Bootstrap JS for mobile navbar -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
